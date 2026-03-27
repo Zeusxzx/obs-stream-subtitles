@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Add Live Translated Subtitles to OBS â€” Free Guide</title>
+  <meta name="description" content="Step-by-step guide to adding real-time translated subtitles to your Twitch, YouTube, or Kick stream using OBS. Works in under 60 seconds. Free tool included." />
+  <meta property="og:title" content="How to Add Live Translated Subtitles to OBS" />
+  <meta property="og:description" content="Add real-time translated subtitles to your stream in 60 seconds. Free guide for Twitch, YouTube & Kick streamers." />
+  <meta property="og:url" content="https://zeusxzx.github.io/obs-stream-subtitles" />
+  <meta property="og:type" content="article" />
+  <link rel="canonical" href="https://zeusxzx.github.io/obs-stream-subtitles" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Add Live Translated Subtitles to OBS",
+    "description": "Add real-time translated subtitles to your Twitch, YouTube, or Kick stream using OBS as a browser source.",
+    "url": "https://zeusxzx.github.io/obs-stream-subtitles",
+    "step": [
+      { "@type": "HowToStep", "position": 1, "name": "Go to StreamTranslate", "text": "Visit streamtranslate.live and select your stream language." },
+      { "@type": "HowToStep", "position": 2, "name": "Copy your OBS URL", "text": "After entering your language, copy the browser source URL provided." },
+      { "@type": "HowToStep", "position": 3, "name": "Add Browser Source in OBS", "text": "In OBS, click the + button under Sources, select Browser, paste the URL, set width to 1920 and height to 200." },
+      { "@type": "HowToStep", "position": 4, "name": "Go live", "text": "Start streaming. Subtitles appear automatically in your chosen language." }
+    ],
+    "tool": {
+      "@type": "HowToTool",
+      "name": "StreamTranslate",
+      "url": "https://streamtranslate.live"
+    },
+    "totalTime": "PT1M"
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a14;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --accent: #3b82f6;
+      --text: #f1f5f9;
+      --text-sec: rgba(241,245,249,0.6);
+      --text-mut: rgba(241,245,249,0.35);
+    }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav { padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); max-width: 900px; margin: 0 auto; }
+    .nav-logo { font-weight: 700; font-size: 16px; color: var(--text); }
+    .nav-logo span { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; padding: 8px 18px; border-radius: 8px; }
+    .nav-cta:hover { opacity: 0.9; text-decoration: none; }
+
+    /* HERO */
+    .hero { max-width: 760px; margin: 60px auto 48px; padding: 0 24px; text-align: center; }
+    .badge { display: inline-block; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 20px; }
+    h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin-bottom: 18px; }
+    h1 span { color: var(--accent); }
+    .hero-sub { font-size: 18px; color: var(--text-sec); max-width: 560px; margin: 0 auto 32px; }
+    .hero-cta { display: inline-block; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; padding: 14px 32px; border-radius: 10px; letter-spacing: -0.01em; }
+    .hero-cta:hover { opacity: 0.9; text-decoration: none; }
+    .hero-meta { font-size: 13px; color: var(--text-mut); margin-top: 12px; }
+
+    /* CONTENT */
+    .content { max-width: 760px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* STEPS */
+    .steps { margin: 48px 0; }
+    .steps h2 { font-size: 26px; font-weight: 700; margin-bottom: 28px; letter-spacing: -0.5px; }
+    .step { display: flex; gap: 20px; margin-bottom: 32px; }
+    .step-num { flex-shrink: 0; width: 40px; height: 40px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff; }
+    .step-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .step-body p { font-size: 15px; color: var(--text-sec); }
+    .step-body code { background: rgba(59,130,246,0.12); color: var(--accent); padding: 2px 7px; border-radius: 5px; font-size: 13px; font-family: monospace; }
+
+    /* FEATURES */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 48px 0; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .feature-icon { font-size: 24px; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .feature-card p { font-size: 13px; color: var(--text-sec); }
+
+    /* FAQ */
+    .faq { margin: 48px 0; }
+    .faq h2 { font-size: 26px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.5px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 12px; background: var(--surface); }
+    .faq-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .faq-item p { font-size: 14px; color: var(--text-sec); }
+
+    /* LANGUAGES */
+    .langs { margin: 48px 0; }
+    .langs h2 { font-size: 26px; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.5px; }
+    .lang-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .lang-tag { background: var(--surface); border: 1px solid var(--border); padding: 6px 14px; border-radius: 99px; font-size: 13px; color: var(--text-sec); }
+
+    /* CTA BLOCK */
+    .cta-block { background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(37,99,235,0.08)); border: 1px solid rgba(59,130,246,0.25); border-radius: 16px; padding: 40px; text-align: center; margin: 48px 0; }
+    .cta-block h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; }
+    .cta-block p { font-size: 16px; color: var(--text-sec); margin-bottom: 24px; }
+    .cta-block a { display: inline-block; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; padding: 14px 32px; border-radius: 10px; }
+    .cta-block a:hover { opacity: 0.9; text-decoration: none; }
+    .cta-block .sub { font-size: 13px; color: var(--text-mut); margin-top: 12px; }
+
+    footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-mut); }
+    footer a { color: var(--accent); }
+
+    @media (max-width: 600px) { .hero { margin-top: 36px; } h1 { font-size: 28px; } .step { flex-direction: column; gap: 12px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://streamtranslate.live">Stream<span>Translate</span></a>
+  <a class="nav-cta" href="https://streamtranslate.live" target="_blank">Try Free â†’</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">Free Guide Â· 2026</div>
+  <h1>Add <span>Live Translated Subtitles</span> to Your OBS Stream</h1>
+  <p class="hero-sub">Works with Twitch, YouTube, and Kick. No downloads. No plugins. Live in 60 seconds.</p>
+  <a class="hero-cta" href="https://streamtranslate.live" target="_blank">Get Your OBS Subtitle URL â€” Free</a>
+  <p class="hero-meta">6-hour free trial Â· No credit card needed</p>
+</div>
+
+<div class="content">
+
+  <div class="steps">
+    <h2>How to Set It Up (60 seconds)</h2>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Go to StreamTranslate</h3>
+        <p>Visit <a href="https://streamtranslate.live" target="_blank">streamtranslate.live</a> and select the language you stream in, plus the language you want your subtitles translated to.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Copy your OBS URL</h3>
+        <p>After choosing your languages, StreamTranslate generates a unique browser source URL. Copy it â€” this is the link you'll paste into OBS.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Add a Browser Source in OBS</h3>
+        <p>In OBS Studio, click the <code>+</code> button under <strong>Sources</strong> â†’ select <strong>Browser</strong> â†’ paste your URL. Set width to <code>1920</code>, height to <code>200</code>. Position it at the bottom of your scene.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Go live â€” subtitles appear automatically</h3>
+        <p>Start your stream. As you speak, StreamTranslate picks up your audio and displays real-time translated subtitles directly on your stream overlay. Under 2 second latency.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">âš¡</div>
+      <h3>Under 2s Latency</h3>
+      <p>Subtitles appear within 2 seconds of speaking. Fast enough for live streaming.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸŒ</div>
+      <h3>10+ Languages</h3>
+      <p>Spanish, French, Portuguese, Japanese, Korean, Arabic, German, Italian, and more.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸŽ®</div>
+      <h3>Works with Any Stream</h3>
+      <p>Twitch, YouTube Live, Kick, Facebook Live â€” if OBS can stream it, this works.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ”Œ</div>
+      <h3>No Plugins Needed</h3>
+      <p>Pure browser source. No OBS plugins, no downloads, no GPU overhead.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ’¬</div>
+      <h3>Dual Language</h3>
+      <p>Show two languages at once on Pro plans. Reach two audiences simultaneously.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ†“</div>
+      <h3>Free Trial</h3>
+      <p>6 hours free, no credit card. Test it on your next stream before committing.</p>
+    </div>
+  </div>
+
+  <div class="langs">
+    <h2>Supported Languages</h2>
+    <div class="lang-grid">
+      <span class="lang-tag">ðŸ‡ªðŸ‡¸ Spanish</span>
+      <span class="lang-tag">ðŸ‡«ðŸ‡· French</span>
+      <span class="lang-tag">ðŸ‡§ðŸ‡· Portuguese</span>
+      <span class="lang-tag">ðŸ‡¯ðŸ‡µ Japanese</span>
+      <span class="lang-tag">ðŸ‡°ðŸ‡· Korean</span>
+      <span class="lang-tag">ðŸ‡¸ðŸ‡¦ Arabic</span>
+      <span class="lang-tag">ðŸ‡©ðŸ‡ª German</span>
+      <span class="lang-tag">ðŸ‡®ðŸ‡¹ Italian</span>
+      <span class="lang-tag">ðŸ‡³ðŸ‡± Dutch</span>
+      <span class="lang-tag">ðŸ‡·ðŸ‡º Russian</span>
+      <span class="lang-tag">ðŸ‡¨ðŸ‡³ Chinese</span>
+      <span class="lang-tag">ðŸ‡®ðŸ‡³ Hindi</span>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>Does it work with OBS Studio?</h3>
+      <p>Yes. StreamTranslate is designed specifically as an OBS browser source. It works with any version of OBS Studio on Windows, Mac, or Linux.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Does it work with Streamlabs OBS?</h3>
+      <p>Yes â€” Streamlabs OBS supports browser sources the same way OBS Studio does. The setup steps are identical.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Will it slow down my stream?</h3>
+      <p>No. The subtitle rendering runs in a browser overlay â€” it has negligible CPU/GPU impact and won't affect your stream quality or frame rate.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What's the audio latency?</h3>
+      <p>Subtitles typically appear within 500msâ€“2 seconds of speech. This is fast enough for live streaming and natural conversation.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I customize the subtitle appearance?</h3>
+      <p>Yes â€” font size, color, position, and background opacity can all be customized from the StreamTranslate control panel.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How much does it cost?</h3>
+      <p>StreamTranslate offers a 6-hour free trial with no credit card required. Paid plans start at $9.99 for a 24-hour stream pass, with monthly subscriptions from $14.99/mo. See <a href="https://streamtranslate.live/#pricing" target="_blank">pricing</a>.</p>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <h2>Ready to Go Live in 60 Seconds?</h2>
+    <p>Add real-time translated subtitles to your stream today. Free 6-hour trial, no card needed.</p>
+    <a href="https://streamtranslate.live" target="_blank">Get Started Free â†’</a>
+    <p class="sub">Used by streamers on Twitch, YouTube, and Kick</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>Built with <a href="https://streamtranslate.live" target="_blank">StreamTranslate</a> â€” Real-time live stream translation &amp; subtitles</p>
+  <p style="margin-top:8px;"><a href="https://streamtranslate.live/privacy">Privacy</a> Â· <a href="https://streamtranslate.live">streamtranslate.live</a></p>
+</footer>
+
+</body>
+</html>
+
